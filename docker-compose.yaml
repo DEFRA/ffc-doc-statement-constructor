@@ -7,6 +7,10 @@ services:
     container_name: ffc-doc-statement-constructor
     depends_on:
       - ffc-doc-statement-constructor-postgres
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       APPINSIGHTS_CLOUDROLE: ffc-doc-statement-constructor-local
       APPLICATIONINSIGHTS_CONNECTION_STRING): ${APPLICATIONINSIGHTS_CONNECTION_STRING}
@@ -34,6 +38,8 @@ services:
       SFI23_QUARTERLY_STATEMENT_PROCESSING_ACTIVE: ${SFI23_QUARTERLY_STATEMENT_PROCESSING_ACTIVE:-true}
   ffc-doc-statement-constructor-postgres:
     image: postgres:11.4-alpine
+    security_opt:
+      - no-new-privileges:true
     environment:
       POSTGRES_DB: ffc_doc_statement_constructor
       POSTGRES_PASSWORD: ppp

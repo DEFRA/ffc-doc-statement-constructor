@@ -7,15 +7,13 @@ services:
       target: development
     image: ffc-doc-statement-constructor-development
     container_name: ffc-doc-statement-constructor-development
-    ports:
-      - "9286:9229"
     volumes:
       - ./app:/home/node/app
-      - ./package.json:/home/node/package.json
+      - ./package.json:/home/node/package.json:ro
 
   ffc-doc-statement-constructor-postgres:
     ports:
-      - "5486:5432"
+      - "127.0.0.1:5486:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
